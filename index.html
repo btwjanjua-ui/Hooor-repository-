@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b19">
+
+<title>A Letter Meant For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+ --bg:#080b19;
+ --gold:#d9b879;
+ --gold-light:#f5dfae;
+ --pink:#d78aa7;
+ --white:#f8f0e9;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body {
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Playfair Display',serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,input {
+ font:inherit;
+}
+
+button {
+ cursor:pointer;
+}
+
+#stars {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ overflow:hidden;
+}
+
+.star {
+ position:absolute;
+ width:2px;
+ height:2px;
+ background:white;
+ border-radius:50%;
+ animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+ from {opacity:.15;transform:scale(.7)}
+ to {opacity:1;transform:scale(1.5)}
+}
+
+.screen {
+ display:none;
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ width:100%;
+ padding:30px 18px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ animation:fadeIn 1s ease;
+}
+
+.screen.active {
+ display:flex;
+}
+
+@keyframes fadeIn {
+ from {opacity:0;transform:translateY(15px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:5px;
+ text-transform:uppercase;
+ font-size:10px;
+ margin-bottom:22px;
+}
+
+.heading {
+ font-size:clamp(35px,8vw,58px);
+ font-weight:400;
+ line-height:1.15;
+ color:var(--gold-light);
+}
+
+.subtitle {
+ color:#c5b9c3;
+ font-size:15px;
+ line-height:1.9;
+ margin-top:16px;
+ max-width:420px;
+}
+
+.divider {
+ width:85px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:25px auto;
+}
+
+/* LOGIN */
+
+.login-card {
+ width:min(420px,100%);
+ padding:42px 27px;
+ border:1px solid #a88c6045;
+ border-radius:4px;
+ background:linear-gradient(145deg,#17192b,#0d1020);
+ box-shadow:0 25px 80px #0009;
+}
+
+.lock-icon {
+ font-size:37px;
+ margin-bottom:25px;
+ color:var(--gold);
+}
+
+.input-group {
+ margin-top:18px;
+}
+
+.input-group input {
+ width:100%;
+ padding:15px;
+ border:1px solid #74634e;
+ background:#080b19;
+ border-radius:3px;
+ color:white;
+ outline:none;
+ text-align:center;
+}
+
+.input-group input:focus {
+ border-color:var(--gold);
+ box-shadow:0 0 15px #d9b87930;
+}
+
+.primary-btn {
+ margin-top:25px;
+ padding:15px 28px;
+ border:1px solid var(--gold);
+ color:#17121a;
+ background:linear-gradient(120deg,#c29a59,#f5dfae);
+ letter-spacing:2px;
+ font-size:12px;
+ text-transform:uppercase;
+ transition:.3s;
+}
+
+.primary-btn:hover {
+ box-shadow:0 0 25px #d9b87960;
+ transform:translateY(-3px);
+}
+
+#error {
+ color:#ff9ba9;
+ font-size:13px;
+ margin-top:15px;
+}
+
+/* COMMON */
+
+.small-note {
+ font-size:12px;
+ color:#a99eac;
+ letter-spacing:2px;
+ margin-top:20px;
+}
+
+/* GIFT BOX */
+
+.gift-stage {
+ perspective:1000px;
+ width:220px;
+ height:220px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:55px 0 25px;
+}
+
+.gift {
+ position:relative;
+ width:160px;
+ height:130px;
+ transform-style:preserve-3d;
+ animation:giftFloat 3s infinite ease-in-out;
+ cursor:pointer;
+}
+
+@keyframes giftFloat {
+ 0%,100% {transform:translateY(0) rotateY(-8deg)}
+ 50% {transform:translateY(-13px) rotateY(8deg)}
+}
+
+.gift-body {
+ position:absolute;
+ width:160px;
+ height:105px;
+ bottom:0;
+ background:linear-gradient(135deg,#a77b42,#654324);
+ border:1px solid #e4c58a;
+ box-shadow:0 20px 40px #0008;
+}
+
+.gift-body:after {
+ content:"";
+ position:absolute;
+ width:23px;
+ height:100%;
+ left:68px;
+ background:linear-gradient(90deg,#e5bd78,#fff0bf,#bd8a46);
+}
+
+.gift-lid {
+ position:absolute;
+ width:176px;
+ height:30px;
+ left:-8px;
+ top:0;
+ z-index:3;
+ background:linear-gradient(135deg,#e2bd7b,#98703c);
+ border:1px solid #f6dfae;
+ transform-origin:top left;
+ transition:1.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid:after {
+ content:"";
+ position:absolute;
+ width:23px;
+ height:100%;
+ left:76px;
+ background:#f5dfae;
+}
+
+.bow {
+ position:absolute;
+ top:-26px;
+ left:65px;
+ z-index:5;
+ font-size:35px;
+ color:var(--gold-light);
+}
+
+.gift.open .gift-lid {
+ transform:rotate(-35deg) translate(-55px,-60px);
+}
+
+.gift.open {
+ animation:none;
+}
+
+/* ENVELOPE */
+
+.envelope-wrap {
+ perspective:900px;
+ margin:55px auto 30px;
+}
+
+.envelope {
+ position:relative;
+ width:min(310px,85vw);
+ height:195px;
+ background:#e8d2b4;
+ border:2px solid #d5b783;
+ box-shadow:0 20px 60px #0009;
+ cursor:pointer;
+}
+
+.env-back {
+ position:absolute;
+ inset:0;
+ background:#c9aa82;
+}
+
+.env-paper {
+ position:absolute;
+ bottom:10px;
+ left:7%;
+ width:86%;
+ height:80%;
+ background:#fff5e7;
+ color:#8c6342;
+ padding:20px;
+ font-size:13px;
+ transition:1s;
+}
+
+.env-front {
+ position:absolute;
+ inset:0;
+ background:linear-gradient(135deg,#e4c8a5,#cda77d);
+ clip-path:polygon(0 100%,50% 40%,100% 100%);
+ z-index:3;
+}
+
+.env-flap {
+ position:absolute;
+ inset:0;
+ background:#f1ddc0;
+ clip-path:polygon(0 0,100% 0,50% 65%);
+ transform-origin:top;
+ transition:1s;
+ z-index:4;
+}
+
+.envelope.open .env-flap {
+ transform:rotateX(180deg);
+}
+
+.envelope.open .env-paper {
+ transform:translateY(-95px);
+}
+
+.env-seal {
+ position:absolute;
+ z-index:5;
+ top:80px;
+ left:50%;
+ transform:translateX(-50%);
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ background:radial-gradient(circle,#ed9b9b,#8e253d);
+ border:2px solid #eac1a0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#ffe4cf;
+ font-size:21px;
+ transition:.5s;
+}
+
+.envelope.open .env-seal {
+ opacity:0;
+}
+
+/* WAX SEAL */
+
+.wax {
+ width:115px;
+ height:115px;
+ margin:40px auto;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:45px;
+ color:#ffe4d2;
+ background:radial-gradient(circle at 35% 30%,#ed8181,#a52c48 65%,#68192e);
+ border:5px solid #d9a6a0;
+ box-shadow:0 0 35px #d94b6970,inset 0 0 15px #65152c;
+ cursor:pointer;
+ transition:.6s;
+}
+
+.wax.break {
+ transform:scale(1.4) rotate(30deg);
+ opacity:0;
+}
+
+/* SIGNATURE */
+
+.signature-box {
+ width:min(420px,100%);
+ padding:20px;
+ background:#f7e9d8;
+ border:5px solid #c9a66f;
+ box-shadow:0 20px 50px #0008;
+ margin-top:25px;
+}
+
+#signature {
+ width:100%;
+ height:170px;
+ display:block;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+.signature-actions {
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+.secondary-btn {
+ background:transparent;
+ color:var(--gold-light);
+ border:1px solid var(--gold);
+ padding:12px 20px;
+ margin-top:18px;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+/* LETTER */
+
+.letter-container {
+ width:min(700px,100%);
+ padding:12px;
+ background:#a98553;
+ box-shadow:0 30px 100px #000b;
+}
+
+.letter {
+ background:linear-gradient(135deg,#fff8eb,#f0ddc7);
+ color:#49372e;
+ padding:clamp(25px,6vw,55px);
+ text-align:left;
+ position:relative;
+}
+
+.letter:before {
+ content:"";
+ position:absolute;
+ inset:10px;
+ border:1px solid #b99b77;
+ pointer-events:none;
+}
+
+.letter-top {
+ text-align:center;
+ color:#9a7249;
+ letter-spacing:4px;
+ font-size:10px;
+}
+
+.letter h2 {
+ text-align:center;
+ color:#925d59;
+ font-family:'Cormorant Garamond',serif;
+ font-size:39px;
+ font-weight:500;
+ margin:25px 0;
+}
+
+.letter-text {
+ font-family:'Cormorant Garamond',serif;
+ font-size:20px;
+ line-height:1.85;
+ text-align:left;
+}
+
+.poetry {
+ direction:rtl;
+ text-align:center;
+ font-family:'Noto Nastaliq Urdu',serif;
+ font-size:19px;
+ line-height:2.7;
+ color:#743d50;
+ margin:30px 0;
+}
+
+.letter-footer {
+ text-align:center;
+ margin-top:35px;
+ color:#a76a72;
+ line-height:2;
+}
+
+.heart {
+ font-size:30px;
+ color:#b94e68;
+ margin-top:12px;
+ text-align:center;
+}
+
+/* MUSIC */
+
+.music-btn {
+ position:fixed;
+ top:18px;
+ right:18px;
+ z-index:20;
+ padding:10px 14px;
+ border:1px solid #c6a46c;
+ background:#111426;
+ color:#f5dfae;
+ border-radius:30px;
+ font-size:11px;
+ display:none;
+}
+
+@media(max-width:480px) {
+ .letter-text {font-size:18px}
+ .poetry {font-size:16px}
+ .letter h2 {font-size:32px}
+ .screen {padding:25px 15px}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+♫ MUSIC OFF
+</button>
+
+<!-- LOGIN -->
+
+<section class="screen active" id="login">
+
+<div class="login-card">
+
+<div class="lock-icon">✧</div>
+
+<div class="eyebrow">A PRIVATE LITTLE WORLD</div>
+
+<h1 class="heading">For Your Eyes<br>Only.</h1>
+
+<div class="divider"></div>
+
+<p class="subtitle">
+Some letters are not written for everyone.
+This one has your name on it.
+</p>
+
+<div class="input-group">
+<input id="username" placeholder="Your secret name">
+</div>
+
+<div class="input-group">
+<input id="password" type="password" placeholder="Your secret key">
+</div>
+
+<button class="primary-btn" onclick="login()">
+Enter My Little World
+</button>
+
+<p id="error"></p>
+
+<p class="small-note">A LITTLE SURPRISE AWAITS YOU</p>
+
+</div>
+
+</section>
+
+<!-- GIFT -->
+
+<section class="screen" id="giftScreen">
+
+<div class="eyebrow">SOMETHING SPECIAL</div>
+
+<h1 class="heading">A Gift For You.</h1>
+
+<p class="subtitle">
+Not everything beautiful comes wrapped in paper.
+Some things come wrapped in feelings.
+</p>
+
+<div class="gift-stage">
+
+<div class="gift" id="gift" onclick="openGift()">
+
+<div class="bow">∞</div>
+
+<div class="gift-lid"></div>
+
+<div class="gift-body"></div>
+
+</div>
+
+</div>
+
+<p class="small-note">TAP THE BOX TO UNWRAP YOUR SURPRISE</p>
+
+</section>
+
+<!-- ENVELOPE -->
+
+<section class="screen" id="envelopeScreen">
+
+<div class="eyebrow">A MESSAGE FROM THE HEART</div>
+
+<h1 class="heading">One Little Letter.</h1>
+
+<p class="subtitle">
+There are a few words waiting inside.
+Words that deserve a quiet moment.
+</p>
+
+<div class="envelope-wrap">
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+
+<div class="env-back"></div>
+
+<div class="env-paper">
+A letter written especially for you...
+</div>
+
+<div class="env-flap"></div>
+
+<div class="env-front"></div>
+
+<div class="env-seal">♥</div>
+
+</div>
+
+</div>
+
+<p class="small-note">TAP TO OPEN THE ENVELOPE</p>
+
+</section>
+
+<!-- SEAL -->
+
+<section class="screen" id="sealScreen">
+
+<div class="eyebrow">SEALED WITH CARE</div>
+
+<h1 class="heading">A Secret Inside.</h1>
+
+<p class="subtitle">
+Every letter has a seal.
+Every memory has a story.
+Break the seal to discover yours.
+</p>
+
+<div class="wax" id="wax" onclick="breakSeal()">♥</div>
+
+<p class="small-note">TAP THE SEAL</p>
+
+</section>
+
+<!-- SIGNATURE -->
+
+<section class="screen" id="signScreen">
+
+<div class="eyebrow">BEFORE YOU READ</div>
+
+<h1 class="heading">Leave Your Mark.</h1>
+
+<p class="subtitle">
+Every beautiful story deserves a signature.
+Write your name below.
+</p>
+
+<div class="signature-box">
+
+<canvas id="signature" width="700" height="340"></canvas>
+
+</div>
+
+<div class="signature-actions">
+
+<button class="secondary-btn" onclick="clearSignature()">
+CLEAR
+</button>
+
+<button class="primary-btn" onclick="openLetter()">
+UNSEAL MY LETTER
+</button>
+
+</div>
+
+<p class="small-note" style="color:#bba98c">
+YOUR SIGNATURE STAYS IN THIS MOMENT
+</p>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="screen" id="letterScreen">
+
+<div class="letter-container">
+
+<div class="letter">
+
+<div class="letter-top">
+✦ &nbsp; A LETTER MEANT FOR YOU &nbsp; ✦
+</div>
+
+<h2>Dear Hoor,</h2>
+
+<div class="divider"></div>
+
+<div class="letter-text">
+
+<p>
+I don't really know where to begin,
+because some feelings are difficult to
+put into words.
+</p>
+
+<br>
+
+<p>
+You know, some people enter our lives
+without making any promises, yet somehow
+become a beautiful part of our thoughts.
+</p>
+
+<br>
+
+<p>
+Sometimes a simple conversation,
+a little smile, or even a small memory
+becomes something worth remembering.
+</p>
+
+<br>
+
+<p>
+I don't expect anything from you.
+I just wanted to create something
+that could make you smile.
+</p>
+
+<br>
+
+<p>
+If there is one thing I genuinely wish
+for you, it is happiness.
+May life always give you reasons
+to smile, even on your hardest days.
+</p>
+
+</div>
+
+<div class="divider"></div>
+
+<h2 style="font-size:31px">چند لفظ تمہارے نام</h2>
+
+<div class="poetry">
+
+کچھ لوگ دل میں اتر کر نہیں جاتے<br>
+یادوں کے راستوں سے گزر کر نہیں جاتے<br><br>
+
+ہم نے تو ہر دعا میں تمہیں مانگا ہے<br>
+کچھ خواب ایسے ہیں جو بکھر کر نہیں جاتے<br><br>
+
+تم مسکراؤ تو موسم بھی مہک اٹھیں<br>
+کچھ رنگ زندگی سے اتر کر نہیں جاتے<br><br>
+
+نہ کوئی شکوہ ہے تم سے، نہ کوئی سوال<br>
+کچھ جذبے لفظوں میں ڈھل کر نہیں جاتے
+
+</div>
+
+<div class="divider"></div>
+
+<div class="letter-footer">
+
+<p>
+No matter what tomorrow brings,
+I hope life treats you kindly.
+</p>
+
+<div class="heart">♥</div>
+
+<p style="font-family:'Cormorant Garamond',serif;font-size:20px">
+With sincere wishes & endless prayers.
+</p>
+
+<p style="font-size:11px;letter-spacing:3px;margin-top:20px">
+A LITTLE WORLD MADE JUST FOR YOU
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* STARS */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+
+ let s=document.createElement("div");
+
+ s.className="star";
+
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+
+ stars.appendChild(s);
+
+}
+
+/* SCREEN NAVIGATION */
+
+function goTo(id){
+
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
+
+ document.getElementById(id).classList.add("active");
+
+ window.scrollTo(0,0);
+
+}
+
+/* LOGIN */
+
+function login(){
+
+ let user=document.getElementById("username").value.trim().toLowerCase();
+
+ let pass=document.getElementById("password").value;
+
+ if(user==="hoor" && pass==="20705"){
+
+  document.getElementById("error").innerText="";
+
+  document.getElementById("musicBtn").style.display="block";
+
+  goTo("giftScreen");
+
+ }else{
+
+  document.getElementById("error").innerText=
+  "This little world is not unlocked yet. Try again.";
+
+ }
+
+}
+
+/* GIFT */
+
+let giftOpened=false;
+
+function openGift(){
+
+ if(giftOpened)return;
+
+ giftOpened=true;
+
+ document.getElementById("gift").classList.add("open");
+
+ setTimeout(()=>{
+  goTo("envelopeScreen");
+ },1500);
+
+}
+
+/* ENVELOPE */
+
+let envelopeOpened=false;
+
+function openEnvelope(){
+
+ if(envelopeOpened)return;
+
+ envelopeOpened=true;
+
+ document.getElementById("envelope").classList.add("open");
+
+ setTimeout(()=>{
+  goTo("sealScreen");
+ },1300);
+
+}
+
+/* SEAL */
+
+let sealBroken=false;
+
+function breakSeal(){
+
+ if(sealBroken)return;
+
+ sealBroken=true;
+
+ document.getElementById("wax").classList.add("break");
+
+ setTimeout(()=>{
+  goTo("signScreen");
+ },700);
+
+}
+
+/* SIGNATURE */
+
+const canvas=document.getElementById("signature");
+
+const ctx=canvas.getContext("2d");
+
+let drawing=false;
+
+let hasSigned=false;
+
+function position(e){
+
+ const r=canvas.getBoundingClientRect();
+
+ return {
+
+  x:(e.clientX-r.left)*canvas.width/r.width,
+
+  y:(e.clientY-r.top)*canvas.height/r.height
+
+ };
+
+}
+
+canvas.addEventListener("pointerdown",e=>{
+
+ drawing=true;
+
+ hasSigned=true;
+
+ canvas.setPointerCapture(e.pointerId);
+
+ let p=position(e);
+
+ ctx.beginPath();
+
+ ctx.moveTo(p.x,p.y);
+
+});
+
+canvas.addEventListener("pointermove",e=>{
+
+ if(!drawing)return;
+
+ let p=position(e);
+
+ ctx.lineWidth=4;
+
+ ctx.lineCap="round";
+
+ ctx.lineJoin="round";
+
+ ctx.strokeStyle="#78404c";
+
+ ctx.lineTo(p.x,p.y);
+
+ ctx.stroke();
+
+});
+
+canvas.addEventListener("pointerup",()=>{
+
+ drawing=false;
+
+});
+
+canvas.addEventListener("pointercancel",()=>{
+
+ drawing=false;
+
+});
+
+function clearSignature(){
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ hasSigned=false;
+
+}
+
+function openLetter(){
+
+ if(!hasSigned){
+
+  alert("Please leave your signature first ❤️");
+
+  return;
+
+ }
+
+ goTo("letterScreen");
+
+}
+
+/* OPTIONAL MUSIC */
+
+let audioContext=null;
+
+let oscillator=null;
+
+let musicOn=false;
+
+function toggleMusic(){
+
+ const btn=document.getElementById("musicBtn");
+
+ if(!musicOn){
+
+  try{
+
+   audioContext=new (window.AudioContext||window.webkitAudioContext)();
+
+   oscillator=audioContext.createOscillator();
+
+   const gain=audioContext.createGain();
+
+   oscillator.type="sine";
+
+   oscillator.frequency.value=174.61;
+
+   gain.gain.value=0.025;
+
+   oscillator.connect(gain);
+
+   gain.connect(audioContext.destination);
+
+   oscillator.start();
+
+   musicOn=true;
+
+   btn.innerText="♫ MUSIC ON";
+
+  }catch(e){
+
+   btn.innerText="MUSIC UNAVAILABLE";
+
+  }
+
+ }else{
+
+  if(oscillator){
+
+   oscillator.stop();
+
+   oscillator=null;
+
+  }
+
+  musicOn=false;
+
+  btn.innerText="♫ MUSIC OFF";
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
